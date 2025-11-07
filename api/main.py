@@ -8,6 +8,7 @@ from contextlib import asynccontextmanager
 from app.config import settings
 from app.routers import health
 from app.domains.admin.routers import router as admin_router
+from app.domains.student.routers import router as student_router
 
 
 @asynccontextmanager
@@ -42,6 +43,7 @@ app.add_middleware(
 # Подключение роутеров
 app.include_router(health.router)
 app.include_router(admin_router)
+app.include_router(student_router)
 
 
 @app.get("/")

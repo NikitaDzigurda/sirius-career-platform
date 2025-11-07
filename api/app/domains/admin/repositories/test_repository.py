@@ -9,6 +9,7 @@ from api.app.domains.admin.models.test import Test
 from api.app.domains.admin.models.question import Question
 from api.app.domains.admin.schemas.test import TestCreate, TestUpdate
 from api.app.domains.admin.schemas.question import QuestionCreate
+from api.app.domains.student.models.test_result import TestResult
 
 
 class TestRepository:
@@ -97,9 +98,7 @@ class TestRepository:
         Note: This will be implemented when TestResult model is created.
         For now, returns False to allow deletion.
         """
-        # TODO: Implement when TestResult model is available
-        # return self.db.query(TestResult).filter(TestResult.test_id == test_id).first() is not None
-        return False
+        return self.db.query(TestResult.id).filter(TestResult.test_id == test_id).first() is not None
 
     def get_active_tests(self) -> List[Test]:
         """Get all active tests"""
